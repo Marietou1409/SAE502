@@ -1,0 +1,28 @@
+
+---
+# Rôle : deploy_stack
+# Objectif : déployer les conteneurs Docker depuis docker-compose.yml
+
+- name: Copier les fichiers du projet
+  copy:
+    src: "{{ playbook_dir }}/../"
+    dest: /opt/sae502/
+    owner: "rt"
+    group: "rt"
+    mode: '0755'
+  become: true
+
+- name: Lancer le docker compose
+  command: docker compose up -d
+  args:
+    chdir: /opt/sae502/
+  become: true
+
+- name: Vérifier les conteneurs en cours d'exécution
+  command: docker ps
+  register: docker_status
+  become: true
+
+- name: Afficher l'état des conteneurs
+  debug:
+    var: docker_status.stdout

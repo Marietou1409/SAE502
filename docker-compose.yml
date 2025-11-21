@@ -1,0 +1,40 @@
+services:
+  vpn:
+    image: lscr.io/linuxserver/wireguard:latest
+    container_name: vpn
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    environment:
+      - TZ=Europe/Paris
+      - SERVERURL=auto
+      - SERVERPORT=51820
+      - PEERS=1
+      - PEERDNS=auto
+    volumes:
+      - ./vpn-config:/config
+    ports:
+      - "51820:51820/udp"
+    networks:
+      - internal_net
+    restart: unless-stopped
+
+  web:
+    build: ./containers/web
+    container_name: web
+    networks:
+      - internal_net
+    restart: unless-stopped
+
+  supervision:
+    build: ./containers/supervision
+    container_name: supervision
+    networks:
+      - internal_net
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+networks:
+  internal_net:
+    driver: bridge

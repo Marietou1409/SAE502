@@ -1,0 +1,9 @@
+---
+- name: Déploiement complet du projet SAÉ 5.02
+  hosts: all
+  become: true
+
+  roles:
+    - install_docker
+    - deploy_stack
+    - security

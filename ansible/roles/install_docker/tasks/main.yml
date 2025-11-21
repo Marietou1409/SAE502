@@ -1,0 +1,13 @@
+---
+# Rôle : install_docker
+# Objectif : Vérifier la présence de Docker sans réinstaller
+
+- name: Vérifier que Docker est installé
+  command: docker --version
+  register: docker_installed
+  ignore_errors: true
+
+- name: Afficher un message si Docker est déjà installé
+  debug:
+    msg: "Docker est déjà installé sur cette machine. Aucune installation nécessaire."
+  when: docker_installed.rc == 0

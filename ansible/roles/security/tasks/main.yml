@@ -1,0 +1,46 @@
+---
+# Rôle : security
+# Objectif : configurer le pare-feu UFW pour sécuriser l'accès aux services
+
+- name: Installer UFW
+  apt:
+    name: ufw
+    state: present
+  become: true
+
+- name: Réinitialiser UFW
+  ufw:
+    state: reset
+  become: true
+
+- name: Autoriser SSH
+  ufw:
+    rule: allow
+    port: "22"
+    proto: tcp
+  become: true
+
+- name: Autoriser le port WireGuard (51820/udp)
+  ufw:
+    rule: allow
+    port: "51820"
+    proto: udp
+  become: true
+
+- name: Autoriser le port de la supervision (5000/tcp)
+  ufw:
+    rule: allow
+    port: "5000"
+    proto: tcp
+  become: true
+
+- name: "Définir la politique par défaut : deny incoming"
+  ufw:
+    direction: incoming
+    policy: deny
+  become: true
+
+- name: Activer UFW
+  ufw:
+    state: enabled
+  become: true
