@@ -34,6 +34,20 @@
     proto: tcp
   become: true
 
+- name: Autoriser Portainer HTTPS (9443/tcp)
+  ufw:
+    rule: allow
+    port: "9443"
+    proto: tcp
+  become: true
+
+- name: Autoriser Portainer agent (8000/tcp)
+  ufw:
+    rule: allow
+    port: "8000"
+    proto: tcp
+  become: true
+
 - name: "Définir la politique par défaut : deny incoming"
   ufw:
     direction: incoming
