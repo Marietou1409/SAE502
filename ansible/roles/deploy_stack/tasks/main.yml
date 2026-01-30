@@ -1,15 +1,13 @@
-
 ---
 # Rôle : deploy_stack
 # Objectif : déployer les conteneurs Docker depuis docker-compose.yml
 
 - name: Copier les fichiers du projet
-  copy:
+  synchronize:
     src: "{{ playbook_dir }}/../"
     dest: /opt/sae502/
-    owner: "rt"
-    group: "rt"
-    mode: '0755'
+    rsync_opts:
+      - "--exclude=.donoteditthisfile"
   become: true
 
 - name: Lancer le docker compose

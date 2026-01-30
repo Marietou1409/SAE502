@@ -48,6 +48,27 @@
     proto: tcp
   become: true
 
+- name: Autoriser Netdata depuis l'extérieur (1999/tcp)
+  ufw:
+    rule: allow
+    port: "1999"
+    proto: tcp
+  become: true
+
+# Règle indispensable : autoriser Netdata via le VPN (wg0)
+- name: Autoriser Netdata via wg0
+  command: ufw allow in on wg0 to any port 1999 proto tcp
+  become: true
+
+#  Règles de forwarding VPN <-> Docker (sinon accès impossible)
+- name: Autoriser le forwarding wg0 -> docker0
+  command: ufw route allow in on wg0 out on docker0
+  become: true
+
+- name: Autoriser le forwarding docker0 -> wg0
+  command: ufw route allow in on docker0 out on wg0
+  become: true
+
 - name: "Définir la politique par défaut : deny incoming"
   ufw:
     direction: incoming
